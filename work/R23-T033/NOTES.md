@@ -60,8 +60,8 @@ arguments gives the same 1,624 bytes, so space really follows `min(n, m)`.
 - The rows run along the shorter string. To stay **bit-for-bit identical** to the old
   code, ties are resolved explicitly: among equally long matches the one that ends
   *earliest in `text1`* wins (what the old row-major scan did implicitly). Without the
-  tie-break, swapping the loop order would return a different (still valid) substring,
-  e.g. `ab` vs `de` for `abcdef` / `xabded`.
+  tie-break, swapping the loop order could return a different (still valid) substring
+  (the answer is only defined up to ties; e.g. `ab` and `de` both qualify for `abcdef` / `xabded`).
 
 Verification:
 - 11 original doctests + 3 new ones pass (14 total).
